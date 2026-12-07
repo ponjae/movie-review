@@ -1,0 +1,15 @@
+### Get all movies
+GET http://localhost:8080/api/movies
+
+### Get movie by ID
+GET http://localhost:8080/api/movies/tt3915174
+
+
+### Create review
+POST http://localhost:8080/api/reviews 
+Content-Type: application/json
+
+{
+  "reviewBody": "It was a great movie",
+  "imdbId": "tt3915174"
+}

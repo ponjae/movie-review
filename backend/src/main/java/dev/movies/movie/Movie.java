@@ -26,5 +26,5 @@ public class Movie {
   private String poster;
   private List<String> backdrops;
   @DocumentReference
-  private List<Review> reviews;
+  private List<Review> reviewIds;
 }
