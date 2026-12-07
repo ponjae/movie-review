@@ -1,5 +1,6 @@
-package dev.movies;
+package dev.movies.movie;
 
+import dev.movies.review.Review;
 import lombok.Data;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;

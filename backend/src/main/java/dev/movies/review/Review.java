@@ -1,4 +1,4 @@
-package dev.movies;
+package dev.movies.review;
 
 import org.bson.types.ObjectId;
 import org.springframework.data.annotation.Id;
