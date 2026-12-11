@@ -3,6 +3,7 @@ import api from "./api/axiosConfig";
 import Layout from "./components/Layout";
 import { Routes, Route } from "react-router-dom";
 import Home from "./components/home/Home";
+import Header from "./components/header/Header";
 
 const App = () => {
   const [movies, setMovies] = useState(null);
@@ -17,11 +18,14 @@ const App = () => {
   }, []);
 
   return (
-    <Routes>
-      <Route path="/" element={<Layout />}>
-        <Route index element={<Home movies={movies} />} />
-      </Route>
-    </Routes>
+    <>
+      <Header />
+      <Routes>
+        <Route path="/" element={<Layout />}>
+          <Route index element={<Home movies={movies} />} />
+        </Route>
+      </Routes>
+    </>
   );
 };
 

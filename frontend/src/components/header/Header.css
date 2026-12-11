@@ -1,0 +1,11 @@
+/* Scoped to .app-header so these rules beat Bootstrap regardless of load order. */
+
+.app-header .header-brand,
+.app-header .header-brand:hover,
+.app-header .header-brand:focus {
+  color: gold;
+}
+
+.app-header .header-nav {
+  max-height: 100px;
+}
