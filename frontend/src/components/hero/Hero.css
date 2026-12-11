@@ -1,0 +1,240 @@
+/* ------------------------------------------------------------------
+   Hero poster carousel
+   A dark "screening room" stage: the poster sits at its natural 2:3
+   ratio with a soft glow, the title is set large beside it.
+   ------------------------------------------------------------------ */
+
+.hero-carousel {
+  --hero-bg: #0d0f14;
+  --hero-ink: #f5f1e8;
+  --hero-accent: #e8b04a;
+  --hero-poster-w: clamp(150px, 22vw, 280px);
+  --hero-pad-x: clamp(3.5rem, 10vw, 8rem); /* leaves room for the arrows */
+
+  background: var(--hero-bg);
+  color: var(--hero-ink);
+}
+
+/* Paper normally paints white; let the stage show through */
+.hero-carousel .hero-slide {
+  background:
+    radial-gradient(ellipse 70% 90% at 22% 50%, rgba(232, 176, 74, 0.16), transparent 65%),
+    radial-gradient(ellipse 60% 80% at 90% 10%, rgba(90, 110, 180, 0.14), transparent 70%),
+    linear-gradient(180deg, #151821 0%, var(--hero-bg) 100%);
+  color: inherit;
+}
+
+.hero-carousel .movie-card-container {
+  /* Stable height so slides never jump as they change */
+  min-height: clamp(320px, 52vh, 520px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.75rem, 5vh, 3.5rem) var(--hero-pad-x) 3.25rem;
+}
+
+.hero-carousel .movie-card {
+  width: 100%;
+  max-width: 960px;
+}
+
+.hero-carousel .movie-details {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 3.5rem);
+}
+
+/* ---------- Poster ---------- */
+
+.hero-carousel .movie-poster {
+  flex: 0 0 var(--hero-poster-w);
+  width: var(--hero-poster-w);
+  aspect-ratio: 2 / 3;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #1d212b; /* placeholder while the image loads */
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 24px 48px -12px rgba(0, 0, 0, 0.75),
+    0 0 60px -10px rgba(232, 176, 74, 0.25);
+  transform: rotate(-1.5deg);
+}
+
+.hero-carousel .movie-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Title ---------- */
+
+.hero-carousel .movie-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.hero-carousel .movie-title h4 {
+  margin: 0;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
+    Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(1.5rem, 4vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--hero-ink);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.hero-carousel .movie-title h4::before {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-bottom: 1rem;
+  border-radius: 2px;
+  background: var(--hero-accent);
+}
+
+/* Gentle entrance for the active slide's text */
+.hero-carousel .carousel-item.active .movie-title h4 {
+  animation: hero-title-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes hero-title-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Controls ---------- */
+
+.hero-carousel .carousel-control-prev,
+.hero-carousel .carousel-control-next {
+  width: var(--hero-pad-x);
+  opacity: 0.6;
+}
+
+.hero-carousel .carousel-control-prev:hover,
+.hero-carousel .carousel-control-next:hover,
+.hero-carousel .carousel-control-prev:focus-visible,
+.hero-carousel .carousel-control-next:focus-visible {
+  opacity: 1;
+}
+
+.hero-carousel .carousel-control-prev:focus-visible,
+.hero-carousel .carousel-control-next:focus-visible {
+  outline: 2px solid var(--hero-accent);
+  outline-offset: -6px;
+}
+
+.hero-carousel .carousel-control-prev-icon,
+.hero-carousel .carousel-control-next-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.1);
+  background-size: 45%;
+  backdrop-filter: blur(4px);
+  transition: background-color 0.2s ease;
+}
+
+.hero-carousel .carousel-control-prev:hover .carousel-control-prev-icon,
+.hero-carousel .carousel-control-next:hover .carousel-control-next-icon {
+  background-color: rgba(232, 176, 74, 0.35);
+}
+
+.hero-carousel .carousel-indicators {
+  margin-bottom: 1rem;
+}
+
+.hero-carousel .carousel-indicators [data-bs-target],
+.hero-carousel .carousel-indicators button {
+  width: 22px;
+  height: 3px;
+  border: 0;
+  border-radius: 2px;
+  transition: width 0.3s ease, opacity 0.3s ease;
+}
+
+.hero-carousel .carousel-indicators .active {
+  width: 36px;
+  background-color: var(--hero-accent);
+}
+
+/* ---------- Narrow screens: stack poster over title ---------- */
+
+@media (max-width: 575.98px) {
+  .hero-carousel {
+    --hero-poster-w: min(52vw, 200px);
+    --hero-pad-x: 3rem;
+  }
+
+  .hero-carousel .movie-card-container {
+    min-height: 0;
+    padding-top: 1.75rem;
+    padding-bottom: 3rem;
+  }
+
+  .hero-carousel .movie-details {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.25rem;
+  }
+
+  .hero-carousel .movie-poster {
+    /* in a column, flex-basis would set height; size by width instead */
+    flex: none;
+    transform: none;
+  }
+
+  .hero-carousel .movie-title {
+    width: 100%;
+  }
+
+  .hero-carousel .movie-title h4 {
+    font-size: 1.35rem;
+    /* reserve two lines (+ accent bar) so slide height stays stable */
+    min-height: calc(2.16em + 0.75rem + 3px);
+  }
+
+  .hero-carousel .movie-title h4::before {
+    margin-inline: auto;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-carousel .carousel-control-prev-icon,
+  .hero-carousel .carousel-control-next-icon {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .hero-carousel .carousel-indicators {
+    margin-inline: var(--hero-pad-x);
+  }
+
+  .hero-carousel .carousel-indicators button {
+    width: 12px;
+    margin-inline: 2px;
+  }
+
+  .hero-carousel .carousel-indicators .active {
+    width: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-carousel .carousel-item.active .movie-title h4 {
+    animation: none;
+  }
+
+  .hero-carousel .carousel-indicators button {
+    transition: none;
+  }
+}
