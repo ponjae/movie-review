@@ -4,6 +4,38 @@
    ratio with a soft glow, the title is set large beside it.
    ------------------------------------------------------------------ */
 
+.hero {
+  position: relative;
+}
+
+.hero-pause {
+  position: absolute;
+  right: clamp(0.75rem, 2vw, 1.25rem);
+  bottom: 0.6rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid rgba(245, 241, 232, 0.35);
+  border-radius: 50%;
+  color: #f5f1e8;
+  background: rgba(13, 15, 20, 0.6);
+  font-size: 0.8rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-pause:hover {
+  background: rgba(232, 176, 74, 0.3);
+  border-color: #e8b04a;
+}
+
+.hero-pause:focus-visible {
+  outline: 3px solid #e8b04a;
+  outline-offset: 2px;
+}
+
 .hero-carousel {
   --hero-bg: #0d0f14;
   --hero-ink: #f5f1e8;
@@ -76,13 +108,6 @@
   transform: rotate(-1.5deg);
 }
 
-.hero-carousel .movie-poster img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 /* ---------- Title ---------- */
 
 .hero-carousel .movie-title {
@@ -90,7 +115,7 @@
   min-width: 0;
 }
 
-.hero-carousel .movie-title h4 {
+.hero-carousel .movie-title h2 {
   margin: 0;
   font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
     Georgia, serif;
@@ -104,7 +129,7 @@
   overflow-wrap: anywhere;
 }
 
-.hero-carousel .movie-title h4::before {
+.hero-carousel .movie-title h2::before {
   content: "";
   display: block;
   width: 3rem;
@@ -114,8 +139,36 @@
   background: var(--hero-accent);
 }
 
+.hero-kicker {
+  display: flex;
+  margin: 0 0 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--hero-accent);
+}
+
+.hero-carousel .hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+  color: rgba(245, 241, 232, 0.82);
+}
+
+.hero-carousel .hero-meta li + li::before {
+  content: "•";
+  margin-right: 0.9rem;
+  color: var(--hero-accent);
+}
+
 /* Gentle entrance for the active slide's text */
-.hero-carousel .carousel-item.active .movie-title h4 {
+.hero-carousel .carousel-item.active .movie-title h2,
+.hero-carousel .carousel-item.active .hero-kicker {
   animation: hero-title-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
@@ -140,46 +193,69 @@
   margin-top: clamp(1.25rem, 3vh, 2rem);
 }
 
+.hero-carousel .carousel-item.active .hero-meta {
+  animation: hero-title-in 0.7s 0.06s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
 .hero-carousel .carousel-item.active .movie-buttons {
   animation: hero-title-in 0.7s 0.12s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-.hero-carousel .play-button-icon-container {
+.hero-carousel .hero-btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 3.5rem;
-  height: 3.5rem;
-  border-radius: 50%;
-  color: var(--hero-accent);
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.6rem 1.35rem;
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   text-decoration: none;
-  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.55));
-  transition: transform 0.2s ease, color 0.2s ease;
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.hero-carousel .play-button-icon {
-  width: 100%;
-  height: 100%;
+.hero-carousel .hero-btn-primary {
+  color: #14110a;
+  background: var(--hero-accent);
+  border: 1px solid var(--hero-accent);
+  box-shadow: 0 10px 28px -10px rgba(232, 176, 74, 0.75);
 }
 
-.hero-carousel .play-button-icon-container:hover,
-.hero-carousel .play-button-icon-container:focus-visible {
-  color: #f4c56d;
-  transform: scale(1.08);
+.hero-carousel .hero-btn-primary:hover,
+.hero-carousel .hero-btn-primary:focus-visible {
+  color: #14110a;
+  background: #f4c56d;
+  border-color: #f4c56d;
+  transform: translateY(-1px);
 }
 
-.hero-carousel .play-button-icon-container:focus-visible,
-.hero-carousel .movie-review-button:focus-visible {
+.hero-carousel .hero-btn-primary svg {
+  font-size: 1.15em;
+}
+
+.hero-carousel .hero-btn-ghost {
+  color: var(--hero-ink);
+  background: rgba(13, 15, 20, 0.45);
+  border: 1px solid rgba(245, 241, 232, 0.45);
+  backdrop-filter: blur(6px);
+}
+
+.hero-carousel .hero-btn-ghost:hover,
+.hero-carousel .hero-btn-ghost:focus-visible {
+  color: var(--hero-ink);
+  background: rgba(245, 241, 232, 0.12);
+  border-color: var(--hero-ink);
+}
+
+.hero-carousel .hero-btn:focus-visible {
   outline: 3px solid var(--hero-ink);
   outline-offset: 3px;
 }
 
-.hero-carousel .movie-review-button {
-  padding: 0.55rem 1.35rem;
-  border-radius: 999px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.7);
+.hero-carousel .hero-note {
+  font-size: 0.9rem;
+  color: rgba(245, 241, 232, 0.7);
 }
 
 /* ---------- Controls ---------- */
@@ -276,13 +352,13 @@
     width: 100%;
   }
 
-  .hero-carousel .movie-title h4 {
+  .hero-carousel .movie-title h2 {
     font-size: 1.35rem;
     /* reserve two lines (+ accent bar) so slide height stays stable */
     min-height: calc(2.16em + 0.75rem + 3px);
   }
 
-  .hero-carousel .movie-title h4::before {
+  .hero-carousel .movie-title h2::before {
     margin-inline: auto;
     margin-bottom: 0.75rem;
   }
@@ -292,13 +368,13 @@
     margin-top: 0.75rem;
   }
 
-  .hero-carousel .play-button-icon-container {
-    width: 2.75rem;
-    height: 2.75rem;
+  .hero-carousel .hero-btn {
+    padding: 0.5rem 1.1rem;
   }
 
-  .hero-carousel .movie-review-button {
-    padding: 0.45rem 1.1rem;
+  .hero-kicker,
+  .hero-carousel .hero-meta {
+    justify-content: center;
   }
 
   .hero-carousel .carousel-control-prev-icon,
@@ -322,12 +398,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-carousel .carousel-item.active .movie-title h4,
+  .hero-carousel .carousel-item.active .movie-title h2,
+  .hero-carousel .carousel-item.active .hero-kicker,
+  .hero-carousel .carousel-item.active .hero-meta,
   .hero-carousel .carousel-item.active .movie-buttons {
     animation: none;
   }
 
-  .hero-carousel .play-button-icon-container,
+  .hero-carousel .hero-btn,
   .hero-carousel .carousel-indicators button {
     transition: none;
   }

@@ -1,89 +1,121 @@
+import { useMemo, useState } from "react";
 import Carousel from "react-bootstrap/Carousel";
-import Button from "react-bootstrap/Button";
 import { Paper } from "@mui/material";
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCirclePlay } from "@fortawesome/free-solid-svg-icons";
+import {
+  faCirclePlay,
+  faComments,
+  faPause,
+  faPlay,
+} from "@fortawesome/free-solid-svg-icons";
+import Poster from "./Poster";
+import usePrefersReducedMotion from "./usePrefersReducedMotion";
+import { reviewsPath, toMovieView, trailerPath } from "./movieUtils";
 import "./index.css";
 
-const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
+const SLIDE_INTERVAL = 7000;
 
-// Pull the video ID out of the common YouTube URL shapes:
-// youtube.com/watch?v=ID, youtu.be/ID, youtube.com/embed|shorts|live/ID
-const getYouTubeId = (link) => {
-  if (!link) return null;
+const Hero = ({ movies, limit = 6 }) => {
+  const reducedMotion = usePrefersReducedMotion();
+  const [userPaused, setUserPaused] = useState(false);
+  const [focusPaused, setFocusPaused] = useState(false);
 
-  let url;
-  try {
-    url = new URL(link);
-  } catch {
-    return null;
-  }
+  const features = useMemo(() => {
+    const list = Array.isArray(movies) ? movies.map(toMovieView) : [];
+    // Prefer movies that look good up front (backdrop + poster).
+    const rich = list.filter((m) => m.backdrop && m.poster);
+    const rest = list.filter((m) => !(m.backdrop && m.poster));
+    return [...rich, ...rest].slice(0, limit);
+  }, [movies, limit]);
 
-  const host = url.hostname.replace(/^(www\.|m\.)/, "");
-  const segments = url.pathname.split("/").filter(Boolean);
-  let candidate = null;
+  if (features.length === 0) return null;
 
-  if (host === "youtu.be") {
-    candidate = segments[0];
-  } else if (host === "youtube.com" || host === "youtube-nocookie.com") {
-    candidate = ["embed", "shorts", "live", "v"].includes(segments[0])
-      ? segments[1]
-      : url.searchParams.get("v");
-  }
+  const multiple = features.length > 1;
+  const autoPlay = multiple && !reducedMotion && !userPaused && !focusPaused;
 
-  return candidate && YOUTUBE_ID.test(candidate) ? candidate : null;
-};
-
-const Hero = ({ movies }) => {
   return (
-    <Carousel className="hero-carousel">
-      {movies &&
-        movies.map(({ id, poster, title, backdrops, trailerLink, imdbId }) => {
-          const backdrop = backdrops?.[0];
+    <section
+      className="hero"
+      aria-roledescription="carousel"
+      aria-label="Featured movies"
+      onFocus={() => setFocusPaused(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setFocusPaused(false);
+      }}
+    >
+      <Carousel
+        className="hero-carousel"
+        interval={autoPlay ? SLIDE_INTERVAL : null}
+        slide={!reducedMotion}
+        controls={multiple}
+        indicators={multiple}
+        indicatorLabels={features.map((m) => `Show ${m.title}`)}
+        touch
+      >
+        {features.map((movie, index) => {
+          const { key, title, poster, backdrop, trailerId, imdbId, year, genres } =
+            movie;
           const cardStyle = backdrop
-            ? { "--img": `url("${backdrop.replace(/"/g, '\\"')}")` }
+            ? { "--img": `url("${backdrop.replace(/["\\\n]/g, "")}")` }
             : undefined;
-          const trailerId = getYouTubeId(trailerLink);
+          const meta = [year, ...genres.slice(0, 2)].filter(Boolean);
+          const titleId = `hero-title-${index}`;
 
           return (
-            <Carousel.Item key={id}>
+            <Carousel.Item
+              key={key}
+              role="group"
+              aria-roledescription="slide"
+              aria-labelledby={titleId}
+            >
               <Paper className="hero-slide" square elevation={0}>
                 <div className="movie-card-container" style={cardStyle}>
                   <div className="movie-card">
                     <div className="movie-details">
-                      <div className="movie-poster">
-                        <img src={poster} alt={title} />
-                      </div>
+                      <Poster
+                        src={poster}
+                        title={title}
+                        className="movie-poster"
+                        loading={index === 0 ? "eager" : "lazy"}
+                      />
                       <div className="movie-title">
-                        <h4>{title}</h4>
-                        {(trailerId || imdbId) && (
-                          <div className="movie-buttons">
-                            {trailerId && (
-                              <Link
-                                to={`/Trailer/${trailerId}`}
-                                className="play-button-icon-container"
-                                aria-label={`Play trailer for ${title}`}
-                              >
-                                <FontAwesomeIcon
-                                  className="play-button-icon"
-                                  icon={faCirclePlay}
-                                />
-                              </Link>
-                            )}
-                            {imdbId && (
-                              <Button
-                                as={Link}
-                                to={`/Reviews/${encodeURIComponent(imdbId)}`}
-                                variant="info"
-                                className="movie-review-button"
-                                aria-label={`Reviews for ${title}`}
-                              >
-                                Reviews
-                              </Button>
-                            )}
-                          </div>
+                        <p className="hero-kicker">
+                          Featured {multiple && `· ${index + 1} of ${features.length}`}
+                        </p>
+                        <h2 id={titleId}>{title}</h2>
+                        {meta.length > 0 && (
+                          <ul className="hero-meta" aria-label="Year and genres">
+                            {meta.map((item) => (
+                              <li key={item}>{item}</li>
+                            ))}
+                          </ul>
                         )}
+                        <div className="movie-buttons">
+                          {trailerId ? (
+                            <Link
+                              to={trailerPath(trailerId)}
+                              state={{ title }}
+                              className="hero-btn hero-btn-primary"
+                              aria-label={`Watch trailer for ${title}`}
+                            >
+                              <FontAwesomeIcon icon={faCirclePlay} aria-hidden="true" />
+                              <span>Watch trailer</span>
+                            </Link>
+                          ) : (
+                            <span className="hero-note">Trailer not available</span>
+                          )}
+                          {imdbId && (
+                            <Link
+                              to={reviewsPath(imdbId)}
+                              className="hero-btn hero-btn-ghost"
+                              aria-label={`Read and write reviews for ${title}`}
+                            >
+                              <FontAwesomeIcon icon={faComments} aria-hidden="true" />
+                              <span>Reviews</span>
+                            </Link>
+                          )}
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -92,7 +124,19 @@ const Hero = ({ movies }) => {
             </Carousel.Item>
           );
         })}
-    </Carousel>
+      </Carousel>
+
+      {multiple && !reducedMotion && (
+        <button
+          type="button"
+          className="hero-pause"
+          onClick={() => setUserPaused((p) => !p)}
+          aria-label={userPaused ? "Resume slideshow" : "Pause slideshow"}
+        >
+          <FontAwesomeIcon icon={userPaused ? faPlay : faPause} aria-hidden="true" />
+        </button>
+      )}
+    </section>
   );
 };
 
