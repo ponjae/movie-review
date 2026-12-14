@@ -8,4 +8,6 @@ import java.util.Optional;
 @Repository 
 public interface MovieRepository extends MongoRepository<Movie, ObjectId> {
   Optional<Movie> findMovieByImdbId(String imdbId);
+
+  boolean existsByImdbId(String imdbId);
 }
