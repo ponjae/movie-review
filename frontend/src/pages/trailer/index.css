@@ -1,0 +1,236 @@
+/* ------------------------------------------------------------------
+   Trailer: a dim theatre with the player as the lit screen.
+   ------------------------------------------------------------------ */
+
+.trailer-page {
+  --gold: #e8b04a;
+  --gold-bright: #f4c56d;
+  --ink: #f5f1e8;
+  --ink-muted: rgba(245, 241, 232, 0.7);
+
+  min-height: calc(100vh - 62px);
+  padding: clamp(1rem, 3vh, 2rem) clamp(1rem, 4vw, 2.5rem) 3rem;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 40%, rgba(232, 176, 74, 0.08), transparent 70%),
+    #08090c;
+}
+
+.trailer-inner {
+  width: min(100%, 1100px, calc((100vh - 300px) * 16 / 9));
+  min-width: min(100%, 560px);
+  margin-inline: auto;
+}
+
+.trailer-topbar {
+  margin-bottom: 1rem;
+}
+
+.trailer-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0.35rem 0.9rem 0.35rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--ink-muted);
+  background: transparent;
+  font-weight: 500;
+}
+
+.trailer-back:hover {
+  color: var(--ink);
+  border-color: rgba(245, 241, 232, 0.3);
+}
+
+.trailer-back:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.trailer-head {
+  margin-bottom: 1.25rem;
+}
+
+.trailer-eyebrow {
+  margin: 0 0 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.trailer-title {
+  margin: 0;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: clamp(1.5rem, 4vw, 2.4rem);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Screen ---------- */
+
+.trailer-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #000;
+  box-shadow: 0 0 0 1px rgba(245, 241, 232, 0.08),
+    0 40px 90px -30px rgba(0, 0, 0, 0.95),
+    0 0 120px -40px rgba(232, 176, 74, 0.35);
+}
+
+.trailer-frame > * {
+  position: absolute;
+  inset: 0;
+}
+
+.trailer-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-muted);
+}
+
+.trailer-help {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  margin: 1rem 0 0;
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+}
+
+/* ---------- Buttons ---------- */
+
+.trailer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 1.2rem;
+  border: 1px solid rgba(245, 241, 232, 0.4);
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.trailer-btn:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+  background: rgba(245, 241, 232, 0.08);
+}
+
+.trailer-btn-gold {
+  color: #14110a;
+  border-color: var(--gold);
+  background: var(--gold);
+}
+
+.trailer-btn-gold:hover {
+  color: #14110a;
+  border-color: var(--gold-bright);
+  background: var(--gold-bright);
+}
+
+.trailer-btn:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.trailer-btn-ext {
+  font-size: 0.75em;
+  opacity: 0.8;
+}
+
+/* ---------- States (invalid link / can't embed) ---------- */
+
+.trailer-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: clamp(2rem, 6vw, 3rem) 1.5rem;
+  text-align: center;
+  border: 1px solid rgba(245, 241, 232, 0.12);
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(232, 176, 74, 0.1), transparent 60%),
+    #161921;
+}
+
+.trailer-state-overlay {
+  border: 0;
+  border-radius: 0;
+  overflow-y: auto;
+}
+
+.trailer-state h2 {
+  margin: 0;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  font-weight: 600;
+}
+
+.trailer-state p {
+  max-width: 30rem;
+  margin: 0 0 0.5rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+.trailer-state-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  font-size: 1.25rem;
+  color: var(--gold);
+  background: rgba(232, 176, 74, 0.12);
+}
+
+.trailer-state-icon.is-error {
+  color: #ff9b8a;
+  background: rgba(255, 120, 100, 0.12);
+}
+
+@media (max-width: 575.98px) {
+  .trailer-inner {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .trailer-frame {
+    border-radius: 10px;
+  }
+
+  /* Overlay text needs more room than a 16:9 phone screen offers. */
+  .trailer-frame:has(.trailer-state-overlay) {
+    aspect-ratio: auto;
+    min-height: 56vw;
+  }
+
+  .trailer-frame .trailer-state-overlay {
+    position: static;
+    padding: 1.5rem 1rem;
+  }
+
+  .trailer-state-overlay p {
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trailer-btn {
+    transition: none;
+  }
+}
