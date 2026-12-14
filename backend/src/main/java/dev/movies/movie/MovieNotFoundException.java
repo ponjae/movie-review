@@ -1,0 +1,7 @@
+package dev.movies.movie;
+
+public class MovieNotFoundException extends RuntimeException {
+  public MovieNotFoundException() {
+    super("Movie not found");
+  }
+}
