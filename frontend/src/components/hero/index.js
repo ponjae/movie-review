@@ -4,7 +4,7 @@ import { Paper } from "@mui/material";
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCirclePlay } from "@fortawesome/free-solid-svg-icons";
-import "./Hero.css";
+import "./index.css";
 
 const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
 
