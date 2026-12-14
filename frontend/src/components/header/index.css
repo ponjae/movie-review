@@ -1,11 +1,222 @@
-/* Scoped to .app-header so these rules beat Bootstrap regardless of load order. */
+/* Scoped to .app-header so these rules beat Bootstrap regardless of load order.
+   Bootstrap's CSS is imported after the app in src/index.js, so selectors
+   here must be MORE specific than Bootstrap's, not merely equal. */
+
+.navbar.app-header {
+  --gold: #e8b04a;
+  --gold-bright: #f4c56d;
+  --ink: #f5f1e8;
+
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  min-height: 56px;
+  padding-block: 0.5rem;
+  background: rgba(13, 15, 20, 0.92);
+  border-bottom: 1px solid rgba(232, 176, 74, 0.18);
+  backdrop-filter: saturate(140%) blur(10px);
+}
+
+.app-header .app-header-inner {
+  max-width: 1440px;
+  padding-inline: clamp(1rem, 3vw, 2rem);
+}
 
 .app-header .header-brand,
 .app-header .header-brand:hover,
 .app-header .header-brand:focus {
-  color: gold;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--gold);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
+    Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
-.app-header .header-nav {
-  max-height: 100px;
+.app-header .header-brand svg {
+  font-size: 1.1rem;
+}
+
+.app-header .navbar-nav.header-nav .nav-link {
+  position: relative;
+  padding-inline: 0.75rem;
+  color: rgba(245, 241, 232, 0.75);
+  font-weight: 500;
+}
+
+.app-header .navbar-nav.header-nav .nav-link:hover {
+  color: var(--ink);
+}
+
+.app-header .navbar-nav.header-nav .nav-link.active {
+  color: var(--ink);
+}
+
+.app-header .navbar-nav.header-nav .nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.1rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gold);
+}
+
+.app-header .header-account {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.65rem;
+}
+
+.app-header .header-user {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: 16rem;
+  color: rgba(245, 241, 232, 0.85);
+  font-size: 0.9rem;
+}
+
+.app-header .header-user svg {
+  flex: none;
+  color: var(--gold);
+  font-size: 1.1rem;
+}
+
+.app-header .header-user-email {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-header .header-btn,
+.app-header .nav-link.header-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.4rem 1.1rem;
+  border: 1px solid rgba(245, 241, 232, 0.4);
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--ink);
+  background: transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.app-header .header-btn-ghost:hover,
+.app-header .header-btn-ghost.active {
+  color: var(--ink);
+  border-color: var(--ink);
+  background: rgba(245, 241, 232, 0.08);
+}
+
+.app-header .header-btn-gold,
+.app-header .nav-link.header-btn-gold {
+  color: #14110a;
+  border-color: var(--gold);
+  background: var(--gold);
+}
+
+.app-header .header-btn-gold:hover,
+.app-header .nav-link.header-btn-gold:hover,
+.app-header .nav-link.header-btn-gold.active {
+  color: #14110a;
+  border-color: var(--gold-bright);
+  background: var(--gold-bright);
+}
+
+.app-header .header-btn:disabled {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+.app-header .header-btn:focus-visible,
+.app-header .navbar-nav.header-nav .nav-link:focus-visible,
+.app-header .header-brand:focus-visible,
+.app-header .navbar-toggler:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.app-header .navbar-toggler {
+  border-color: rgba(245, 241, 232, 0.3);
+}
+
+.app-header .navbar-toggler:focus {
+  box-shadow: none;
+}
+
+.app-header .header-error {
+  margin: 0.5rem 0 0;
+  color: #ffb4a6;
+  font-size: 0.85rem;
+}
+
+@media (min-width: 768px) {
+  .app-header .navbar-collapse {
+    position: relative;
+  }
+
+  .app-header .header-error {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.55rem);
+    margin: 0;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid rgba(255, 120, 100, 0.4);
+    border-radius: 8px;
+    background: #1d1416;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .app-header .navbar-nav.header-nav .nav-link {
+    padding-inline: 0.75rem;
+  }
+
+  .app-header .navbar-nav.header-nav .nav-link.active::after {
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 0;
+    right: auto;
+    width: 3px;
+    height: auto;
+  }
+
+  .app-header .navbar-collapse {
+    padding: 0.75rem 0 0.5rem;
+  }
+
+  .app-header .header-account {
+    padding-top: 0.75rem;
+    margin-top: 0.5rem;
+    border-top: 1px solid rgba(245, 241, 232, 0.12);
+  }
+
+  .app-header .header-account .header-btn {
+    flex: 1 1 auto;
+  }
+
+  .app-header .header-user {
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-header .header-btn {
+    transition: none;
+  }
 }
