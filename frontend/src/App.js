@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import api from "./api/axiosConfig";
 import Layout from "./components/Layout";
 import { Routes, Route } from "react-router-dom";
-import Home from "./components/home/Home";
-import Header from "./components/header/Header";
+import Home from "./pages/home";
+import Header from "./components/header";
 
 const App = () => {
   const [movies, setMovies] = useState(null);

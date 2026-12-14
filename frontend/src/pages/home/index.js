@@ -1,4 +1,4 @@
-import Hero from "../hero/Hero";
+import Hero from "../../components/hero";
 
 const Home = ({ movies }) => {
   return (
